@@ -133,7 +133,7 @@ def read_name(text, lines):
     """
     votes = Counter(names_in(text))
     for index, line in enumerate(lines[:-1]):
-        if re.search(r"Well Name and Number", line, re.I):
+        if "well name and number" in line.lower():
             for found in names_in(lines[index + 1]):
                 votes[found] += 5
     if not votes:

@@ -9,6 +9,7 @@ tables, wells.csv and treatments.csv.
 import argparse
 import csv
 import sqlite3
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from reader import read_well
@@ -40,12 +41,21 @@ CREATE TABLE treatments (
 """
 
 
-def read_folder(folder):
-    """Return one row per scan in the folder, in file number order."""
+def read_file(path):
+    """Return the row for one scan."""
+    return read_well(path.read_text(encoding="utf-8", errors="replace"),
+                     path.name[1:].removesuffix("_ocr.txt"))
+
+
+def read_folder(folder, jobs=None):
+    """Return one row per scan in the folder, in file number order.
+
+    The files don't depend on each other, so they are read side by side, one
+    process per core unless ``jobs`` says otherwise.
+    """
     paths = sorted(Path(folder).glob("W*_ocr.txt"))
-    return [read_well(path.read_text(encoding="utf-8", errors="replace"),
-                      path.name[1:].removesuffix("_ocr.txt"))
-            for path in paths]
+    with ProcessPoolExecutor(jobs) as pool:
+        return list(pool.map(read_file, paths))
 
 
 def treatment_rows(wells):
@@ -84,8 +94,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--scans", default=HERE / "ocr_data_output")
     parser.add_argument("--out", default=HERE, type=Path)
+    parser.add_argument("--jobs", type=int,
+                        help="processes to use (default: one per core)")
     options = parser.parse_args()
-    wells = read_folder(options.scans)
+    wells = read_folder(options.scans, options.jobs)
     if not wells:
         parser.error(f"no W*_ocr.txt files in {options.scans}")
     save_database(wells, options.out / "wells.db")
