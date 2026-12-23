@@ -15,8 +15,10 @@
   .township { stroke: #15120c; stroke-width: 2.5; }
   text { font: 14px system-ui, sans-serif; }
   .well { fill: #d9331f; stroke: #15120c; cursor: pointer; }
+  .well.guess { fill: #fff; stroke: #d9331f; stroke-width: 3; }
   .well.off { opacity: .12; }
   .well.on { fill: #15120c; }
+  .well.guess.on { stroke: #fff; }
   input { font: inherit; width: 100%; box-sizing: border-box; padding: 8px;
           border: 2px solid #15120c; background: #fff; }
   ul { list-style: none; margin: 12px 0; padding: 0; max-height: 60vh;
@@ -76,9 +78,12 @@ for (let i = 0; i <= 6; i += 1) {
 draw("text", { x: 8, y: 45 }, "Township 153N 101W");
 draw("text", { x: 508, y: 45 }, "Township 153N 100W");
 draw("text", { x: 8, y: 590 }, "Each small square is one mile across.");
+draw("text", { x: 8, y: 612 }, "White dots with a red ring: position worked " +
+  "out from the distances to the section lines, not printed in the file.");
 
 const dots = new Map(placed.map(well => {
-  const dot = draw("circle", { class: "well", r: 7,
+  const guess = well.position_from === "worked out";
+  const dot = draw("circle", { class: guess ? "well guess" : "well", r: 7,
     cx: (well.longitude - WEST) * SCALE_X,
     cy: TOP + (NORTH - well.latitude) * SCALE_Y });
   dot.addEventListener("click", () => select(well.file_number));
@@ -104,7 +109,8 @@ function select(number) {
   line("Company", well.operator);
   line("API number", well.api_number);
   line("Township", well.township);
-  line("Position", well.latitude && `${well.latitude}, ${well.longitude}`);
+  line("Position", well.latitude &&
+    `${well.latitude}, ${well.longitude} (${well.position_from})`);
   for (const job of well.treatments) {
     line(`Fractured ${job.date ?? "(date not readable)"}`,
       `${job.fluid_barrels.toLocaleString("en-US")} barrels of fluid, ` +

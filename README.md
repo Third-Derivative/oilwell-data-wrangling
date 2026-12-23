@@ -24,6 +24,7 @@ The results are also here as tables: `wells.csv` and `treatments.csv`.
 | File | What it does |
 | --- | --- |
 | `reader.py` | Turns the text of one file into one row |
+| `locate.py` | Works out a position from the distances to the section lines |
 | `load_wells.py` | Runs the reader on every file and saves the tables |
 | `app.py`, `templates/map.html` | The map and the search box |
 | `check_answers.py` | Holds the results against the well names and the team's list |
@@ -40,7 +41,7 @@ every mention in the file and keeps the one that comes up most.
 
 | Answers out of 76 files | First version | Final version |
 | --- | ---: | ---: |
-| Map position | 0 | 73 |
+| Map position | 0 | 76 (73 printed, 3 worked out) |
 | Township | 9 right | 76 found |
 | Well name | 27 right | 76 found |
 | Company | 39 right | 76 found |
@@ -48,12 +49,19 @@ every mention in the file and keeps the one that comes up most.
 | Fracturing treatment | 1 found | 47 found |
 
 - The first version read "153N 101W" as degrees of latitude and longitude. It
-  is a township: a square of land six miles wide. The three files with no
-  position are old wells whose papers don't print one.
+  is a township: a square of land six miles wide.
+- **Three positions are worked out, not read.** These old wells' forms give the
+  section and the distance in feet from two of its sides, but no usable latitude
+  and longitude. `locate.py` starts at the nearest well with a printed
+  position and walks the difference. Tried on 48 wells with a known position,
+  this is typically 24 feet off and at most 90. The `position_from` column says
+  "printed" or "worked out", and the map draws the three as rings.
 - **How the positions were checked.** A well's name says where it was drilled:
   "5300 41-18" is township 153N 100W, section 18, bottom left quarter. The
-  reader doesn't use this. All 73 positions land on the square their name
-  gives, a quarter mile across for 49 wells and a mile for 24.
+  reader doesn't use this. All 73 printed positions land on the square their
+  name gives, a quarter mile across for 49 wells and a mile for 24. The distances
+  in the forms are a finer check: they found one position that was 555 feet off,
+  now corrected.
 - **How the names were checked.** 37 wells are also in the team's own list,
   `well_url.csv`. 25 names are identical. The other 12 are slips in that
   list or wells that were renamed while they were drilled. The other 39
@@ -75,7 +83,11 @@ every mention in the file and keeps the one that comes up most.
 - 25 of the treatments that were found have no readable date.
 - Treatment numbers are read from one table, so there is no vote to catch a
   misread digit. Check the scan before relying on one.
-- `ocr.py` was not rerun. The text in this repo is from the original run.
+- The text in this repo is from the original run of `ocr.py`. The current one
+  was tried on 30 pages only. Its text is close to the original but not the
+  same, most likely because the Tesseract version differs.
+- One more scan, file 90258 (Atlanta #1 SWD), was collected but never turned into
+  text, so it isn't in the results.
 - The PDFs are not here any more, because they took 1.1 GB. They are public
   files of the North Dakota Department of Mineral Resources, listed by the
   file number in each name.

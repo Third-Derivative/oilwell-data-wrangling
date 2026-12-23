@@ -1,77 +1,77 @@
-file_number,api_number,well_name,operator,township,latitude,longitude
-11745,33-053-02102,Basic Game & Fish 34-3,"Basic Earth Science Systems, Inc.",153N 101W,,
-11920,33-053-02148,Corps of Engineers 31-10,"Rim Operating, Inc.",153N 101W,,
-15358,33-053-02556,Lewis & Clark 2-4H,Nance Petroleum Corp,153N 101W,,
-20197,33-053-03413,Wade Federal 5300 21-30H,Oasis Petroleum North America LLC,153N 100W,48.04706,-103.60321
-20407,33-053-03472,Chalmers 5300 31-19H,Oasis Petroleum North America LLC,153N 100W,48.05735,-103.60261
-20863,33-053-03608,Foley Federal 5301 43-12H,Oasis Petroleum North America LLC,153N 101W,48.08276,-103.61161
-20864,33-053-03609,Bray 5301 43-12H,Oasis Petroleum North America LLC,153N 101W,48.08277,-103.61201
-21266,33-053-03703,Dahl 15-11H,SM Energy Company,153N 101W,48.08233,-103.6359
-21796,33-053-03846,Dahl Federal 2-15H,SM Energy Company,153N 101W,48.08035,-103.6556
-22099,33-053-03911,Yukon 5301 41-12T,Oasis Petroleum North America LLC,153N 101W,48.08292,-103.62304
-22220,33-053-03936,Jefferies 5301 43-12B,Oasis Petroleum North America LLC,153N 101W,48.08279,-103.61201
-22221,33-053-03937,Innoko 5301 43-12T,Oasis Petroleum North America LLC,153N 101W,48.08279,-103.61387
-22247,33-053-03943,Magnum 1-36-25H,Slawson Exploration Company,153N 101W,48.02509,-103.62232
-22249,33-053-03944,Magnum 2-36-25H,Slawson Exploration Company,153N 101W,48.02496,-103.60517
-22731,33-053-04069,Magnum 3-36-25H,Slawson Exploration Company,153N 101W,48.02496,-103.60527
-22740,33-053-04071,Larry 5301 44-12B,Oasis Petroleum North America LLC,153N 101W,48.08277,-103.6074
-23230,33-053-03426,Ash Federal 5300 11-18T,Oasis Petroleum North America LLC,153N 100W,48.07979,-103.6027
-23359,33-105-02719,Atlanta 14-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72752
-23360,33-105-02720,Atlanta 13-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.7277
-23361,33-105-02721,Atlanta 12-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72788
-23362,33-105-02722,Atlanta 11-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72807
-23363,33-105-02723,Atlanta Federal 10-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72825
-23364,33-105-02724,Atlanta Federal 9-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72844
-23365,33-105-02725,Atlanta Federal 8-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72962
-23366,33-105-02726,Atlanta Federal 7-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72981
-23367,33-105-02727,Atlanta Federal 6-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72999
-23368,33-105-02728,Atlanta Federal 5-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.73018
-23369,33-105-02729,Atlanta 4-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.73099
-23370,33-105-02730,Atlanta 3-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.73118
-23371,33-105-02731,Atlanta 2-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.73136
-23372,33-105-02732,Atlanta 1-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.73155
-25156,33-053-04852,Columbus Federal 1-16H,"Continental Resources, Inc.",153N 101W,48.07491,-103.67021
-25157,33-053-04853,Tallahassee 3-16H,"Continental Resources, Inc.",153N 101W,48.07514,-103.67001
-25158,33-053-04854,Tallahassee 2-16H,"Continental Resources, Inc.",153N 101W,48.07524,-103.66991
-25159,33-053-04855,Columbus Federal 2-16H,"Continental Resources, Inc.",153N 101W,48.07535,-103.66982
-25160,33-053-04856,Columbus Federal 3-16H,"Continental Resources, Inc.",153N 101W,48.07546,-103.66972
-25571,33-053-04981,Colville 5301 44-12T,Oasis Petroleum North America LLC,153N 101W,48.08272,-103.60802
-28190,33-053-05845,Lewis Federal 5300 21-31 6B,Oasis Petroleum North America LLC,153N 100W,48.03171,-103.60311
-28194,33-053-05849,Lewis Federal 5300 21-31 5B,Oasis Petroleum North America LLC,153N 100W,48.0318,-103.60311
-28303,33-053-05906,Wade Federal 5300 31-30 11T,Oasis Petroleum North America LLC,153N 100W,48.04416,-103.60272
-28342,33-053-05924,Chalmers 5301 44-24 2TR,Oasis Petroleum North America LLC,153N 101W,48.05578,-103.60515
-28394,33-053-05943,Wade Federal 5300 41-30 4T,Oasis Petroleum North America LLC,153N 100W,48.04226,-103.60317
-28425,33-053-05954,Wade Federal 5300 41-30 6B,Oasis Petroleum North America LLC,153N 100W,48.04129,-103.60301
-28554,33-053-05995,Wade Federal 5300 31-30 2B,Oasis Petroleum North America LLC,153N 100W,48.04241,-103.60317
-28557,33-053-05998,Wade Federal 5300 41-30 7T,Oasis Petroleum North America LLC,153N 100W,48.0412,-103.60301
-28599,33-053-06010,Chalmers 5301 44-24 3BR,Oasis Petroleum North America LLC,153N 101W,48.05569,-103.60515
-28600,33-053-06011,Chalmers 5301 44-24 4T2R,Oasis Petroleum North America LLC,153N 101W,48.05558,-103.60515
-28601,33-053-06012,Chalmers 5301 44-24 12TXR,Oasis Petroleum North America LLC,153N 101W,48.05547,-103.60515
-28633,33-053-06018,Chalmers 5300 21-19 5T,Oasis Petroleum North America LLC,153N 100W,48.06174,-103.60281
-28634,33-053-06019,Chalmers 5300 21-19 6B,Oasis Petroleum North America LLC,153N 100W,48.06165,-103.60281
-28636,33-053-06021,Chalmers 5300 21-19 8T,Oasis Petroleum North America LLC,153N 100W,48.06147,-103.60281
-28637,33-053-06022,Chalmers 5300 21-19 10B,Oasis Petroleum North America LLC,153N 100W,48.06129,-103.60281
-28648,33-053-06023,Chalmers 5300 21-19 9T2,Oasis Petroleum North America LLC,153N 100W,48.06138,-103.60281
-28649,33-053-06024,Chalmers 5300 21-19 11T,Oasis Petroleum North America LLC,153N 100W,48.0612,-103.60281
-28651,33-053-06025,Kline Federal 5300 41-18 9T,Oasis Petroleum North America LLC,153N 100W,48.06904,-103.60332
-28652,33-053-06026,Kline Federal 5300 41-18 10B,Oasis Petroleum North America LLC,153N 100W,48.06894,-103.60332
-28654,33-053-06028,Kline Federal 5300 41-18 13T2X,Oasis Petroleum North America LLC,153N 100W,48.06867,-103.60332
-28655,33-053-06029,Kline Federal 5300 41-18 14BX,Oasis Petroleum North America LLC,153N 100W,48.06858,-103.60332
-28658,33-053-06030,Kline Federal 5300 41-18 12TX,Oasis Petroleum North America LLC,153N 100W,48.06876,-103.60332
-28744,33-053-06051,Wade Federal 5300 41-30 9B,Oasis Petroleum North America LLC,153N 100W,48.04102,-103.60301
-28754,33-053-06055,Kline Federal 5300 31-18 8T,Oasis Petroleum North America LLC,153N 100W,48.07449,-103.60316
-28755,33-053-06056,Kline Federal 5300 31-18 7T2,Oasis Petroleum North America LLC,153N 100W,48.0744,-103.60316
-28756,33-053-06057,Kline Federal 5300 31-18 6B,Oasis Petroleum North America LLC,153N 100W,48.07431,-103.60316
-28976,33-053-06129,Wade Federal 5300 21-30 12T,Oasis Petroleum North America LLC,153N 100W,48.04865,-103.60305
-28978,33-053-06131,Wade Federal 5300 21-30 13B,Oasis Petroleum North America LLC,153N 100W,48.04883,-103.60305
-29242,33-053-06223,Kline Federal 5300 11-18 5B,Oasis Petroleum North America LLC,153N 100W,48.07907,-103.60306
-29244,33-053-06225,Kline Federal 5300 11-18 3T,Oasis Petroleum North America LLC,153N 100W,48.07919,-103.60294
-29316,33-053-06231,Gramma Federal 5300 41-31 12T,Oasis Petroleum North America LLC,153N 100W,48.02617,-103.60287
-29317,33-053-06232,Gramma Federal 5300 41-31 13T2,Oasis Petroleum North America LLC,153N 100W,48.02636,-103.60287
-29334,33-053-06243,Kline Federal 5300 11-18 2T2,Oasis Petroleum North America LLC,153N 100W,48.07936,-103.60283
-30188,33-053-06548,Lewis Federal 5300 11-31 3B,Oasis Petroleum North America LLC,153N 100W,48.03592,-103.60309
-30189,33-053-06549,Lewis Federal 5300 11-31 2B,Oasis Petroleum North America LLC,153N 100W,48.03592,-103.60307
-30789,33-053-06755,Kline Federal 5300 31-18 15T,Oasis Petroleum North America LLC,153N 100W,48.07458,-103.60316
-36047,33-053-08946,Lewis Federal 5300 11-31 4BR,Oasis Petroleum North America LLC,153N 100W,48.03565,-103.60311
-90244,33-053-90244,Buck Shot SWD 5300 31-31,Oasis Petroleum North America LLC,153N 100W,48.02908,-103.59958
-90329,33-053-90329,Carson SWD 5301 12-24,Oasis Petroleum North America LLC,153N 101W,48.06608,-103.61557
+file_number,api_number,well_name,operator,township,latitude,longitude,position_from
+11745,33-053-02102,Basic Game & Fish 34-3,"Basic Earth Science Systems, Inc.",153N 101W,48.09782,-103.64527,worked out
+11920,33-053-02148,Corps of Engineers 31-10,"Rim Operating, Inc.",153N 101W,48.09493,-103.65674,worked out
+15358,33-053-02556,Lewis & Clark 2-4H,Nance Petroleum Corp,153N 101W,48.10504,-103.6703,worked out
+20197,33-053-03413,Wade Federal 5300 21-30H,Oasis Petroleum North America LLC,153N 100W,48.04706,-103.60321,printed
+20407,33-053-03472,Chalmers 5300 31-19H,Oasis Petroleum North America LLC,153N 100W,48.05735,-103.60261,printed
+20863,33-053-03608,Foley Federal 5301 43-12H,Oasis Petroleum North America LLC,153N 101W,48.08276,-103.61161,printed
+20864,33-053-03609,Bray 5301 43-12H,Oasis Petroleum North America LLC,153N 101W,48.08277,-103.61201,printed
+21266,33-053-03703,Dahl 15-11H,SM Energy Company,153N 101W,48.08233,-103.6359,printed
+21796,33-053-03846,Dahl Federal 2-15H,SM Energy Company,153N 101W,48.08035,-103.6556,printed
+22099,33-053-03911,Yukon 5301 41-12T,Oasis Petroleum North America LLC,153N 101W,48.08292,-103.62304,printed
+22220,33-053-03936,Jefferies 5301 43-12B,Oasis Petroleum North America LLC,153N 101W,48.08279,-103.61399,printed
+22221,33-053-03937,Innoko 5301 43-12T,Oasis Petroleum North America LLC,153N 101W,48.08279,-103.61399,printed
+22247,33-053-03943,Magnum 1-36-25H,Slawson Exploration Company,153N 101W,48.02509,-103.62232,printed
+22249,33-053-03944,Magnum 2-36-25H,Slawson Exploration Company,153N 101W,48.02496,-103.60517,printed
+22731,33-053-04069,Magnum 3-36-25H,Slawson Exploration Company,153N 101W,48.02496,-103.60527,printed
+22740,33-053-04071,Larry 5301 44-12B,Oasis Petroleum North America LLC,153N 101W,48.08271,-103.6074,printed
+23230,33-053-03426,Ash Federal 5300 11-18T,Oasis Petroleum North America LLC,153N 100W,48.07981,-103.6027,printed
+23359,33-105-02719,Atlanta 14-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72752,printed
+23360,33-105-02720,Atlanta 13-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.7277,printed
+23361,33-105-02721,Atlanta 12-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72788,printed
+23362,33-105-02722,Atlanta 11-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72807,printed
+23363,33-105-02723,Atlanta Federal 10-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72825,printed
+23364,33-105-02724,Atlanta Federal 9-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72844,printed
+23365,33-105-02725,Atlanta Federal 8-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72962,printed
+23366,33-105-02726,Atlanta Federal 7-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72981,printed
+23367,33-105-02727,Atlanta Federal 6-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.72999,printed
+23368,33-105-02728,Atlanta Federal 5-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.73018,printed
+23369,33-105-02729,Atlanta 4-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.73099,printed
+23370,33-105-02730,Atlanta 3-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.73118,printed
+23371,33-105-02731,Atlanta 2-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.73136,printed
+23372,33-105-02732,Atlanta 1-6H,"Continental Resources, Inc.",153N 101W,48.10935,-103.73155,printed
+25156,33-053-04852,Columbus Federal 1-16H,"Continental Resources, Inc.",153N 101W,48.07491,-103.67021,printed
+25157,33-053-04853,Tallahassee 3-16H,"Continental Resources, Inc.",153N 101W,48.07514,-103.67001,printed
+25158,33-053-04854,Tallahassee 2-16H,"Continental Resources, Inc.",153N 101W,48.07524,-103.66991,printed
+25159,33-053-04855,Columbus Federal 2-16H,"Continental Resources, Inc.",153N 101W,48.07535,-103.66982,printed
+25160,33-053-04856,Columbus Federal 3-16H,"Continental Resources, Inc.",153N 101W,48.07546,-103.66972,printed
+25571,33-053-04981,Colville 5301 44-12T,Oasis Petroleum North America LLC,153N 101W,48.08272,-103.60802,printed
+28190,33-053-05845,Lewis Federal 5300 21-31 6B,Oasis Petroleum North America LLC,153N 100W,48.03171,-103.60312,printed
+28194,33-053-05849,Lewis Federal 5300 21-31 5B,Oasis Petroleum North America LLC,153N 100W,48.0318,-103.60311,printed
+28303,33-053-05906,Wade Federal 5300 31-30 11T,Oasis Petroleum North America LLC,153N 100W,48.04416,-103.60272,printed
+28342,33-053-05924,Chalmers 5301 44-24 2TR,Oasis Petroleum North America LLC,153N 101W,48.05578,-103.60515,printed
+28394,33-053-05943,Wade Federal 5300 41-30 4T,Oasis Petroleum North America LLC,153N 100W,48.04226,-103.60317,printed
+28425,33-053-05954,Wade Federal 5300 41-30 6B,Oasis Petroleum North America LLC,153N 100W,48.04129,-103.60301,printed
+28554,33-053-05995,Wade Federal 5300 31-30 2B,Oasis Petroleum North America LLC,153N 100W,48.04244,-103.60317,printed
+28557,33-053-05998,Wade Federal 5300 41-30 7T,Oasis Petroleum North America LLC,153N 100W,48.0412,-103.60301,printed
+28599,33-053-06010,Chalmers 5301 44-24 3BR,Oasis Petroleum North America LLC,153N 101W,48.05569,-103.60515,printed
+28600,33-053-06011,Chalmers 5301 44-24 4T2R,Oasis Petroleum North America LLC,153N 101W,48.05556,-103.60515,printed
+28601,33-053-06012,Chalmers 5301 44-24 12TXR,Oasis Petroleum North America LLC,153N 101W,48.05547,-103.60515,printed
+28633,33-053-06018,Chalmers 5300 21-19 5T,Oasis Petroleum North America LLC,153N 100W,48.06174,-103.60281,printed
+28634,33-053-06019,Chalmers 5300 21-19 6B,Oasis Petroleum North America LLC,153N 100W,48.06165,-103.60281,printed
+28636,33-053-06021,Chalmers 5300 21-19 8T,Oasis Petroleum North America LLC,153N 100W,48.06147,-103.60281,printed
+28637,33-053-06022,Chalmers 5300 21-19 10B,Oasis Petroleum North America LLC,153N 100W,48.06129,-103.60281,printed
+28648,33-053-06023,Chalmers 5300 21-19 9T2,Oasis Petroleum North America LLC,153N 100W,48.06138,-103.60281,printed
+28649,33-053-06024,Chalmers 5300 21-19 11T,Oasis Petroleum North America LLC,153N 100W,48.0612,-103.60281,printed
+28651,33-053-06025,Kline Federal 5300 41-18 9T,Oasis Petroleum North America LLC,153N 100W,48.06904,-103.60332,printed
+28652,33-053-06026,Kline Federal 5300 41-18 10B,Oasis Petroleum North America LLC,153N 100W,48.06894,-103.60332,printed
+28654,33-053-06028,Kline Federal 5300 41-18 13T2X,Oasis Petroleum North America LLC,153N 100W,48.06867,-103.60332,printed
+28655,33-053-06029,Kline Federal 5300 41-18 14BX,Oasis Petroleum North America LLC,153N 100W,48.06858,-103.60332,printed
+28658,33-053-06030,Kline Federal 5300 41-18 12TX,Oasis Petroleum North America LLC,153N 100W,48.06876,-103.60332,printed
+28744,33-053-06051,Wade Federal 5300 41-30 9B,Oasis Petroleum North America LLC,153N 100W,48.04102,-103.60301,printed
+28754,33-053-06055,Kline Federal 5300 31-18 8T,Oasis Petroleum North America LLC,153N 100W,48.07449,-103.60316,printed
+28755,33-053-06056,Kline Federal 5300 31-18 7T2,Oasis Petroleum North America LLC,153N 100W,48.0744,-103.60316,printed
+28756,33-053-06057,Kline Federal 5300 31-18 6B,Oasis Petroleum North America LLC,153N 100W,48.07431,-103.60316,printed
+28976,33-053-06129,Wade Federal 5300 21-30 12T,Oasis Petroleum North America LLC,153N 100W,48.04865,-103.60305,printed
+28978,33-053-06131,Wade Federal 5300 21-30 13B,Oasis Petroleum North America LLC,153N 100W,48.04883,-103.60305,printed
+29242,33-053-06223,Kline Federal 5300 11-18 5B,Oasis Petroleum North America LLC,153N 100W,48.07903,-103.60306,printed
+29244,33-053-06225,Kline Federal 5300 11-18 3T,Oasis Petroleum North America LLC,153N 100W,48.07919,-103.60294,printed
+29316,33-053-06231,Gramma Federal 5300 41-31 12T,Oasis Petroleum North America LLC,153N 100W,48.02617,-103.60287,printed
+29317,33-053-06232,Gramma Federal 5300 41-31 13T2,Oasis Petroleum North America LLC,153N 100W,48.02636,-103.60287,printed
+29334,33-053-06243,Kline Federal 5300 11-18 2T2,Oasis Petroleum North America LLC,153N 100W,48.07936,-103.60283,printed
+30188,33-053-06548,Lewis Federal 5300 11-31 3B,Oasis Petroleum North America LLC,153N 100W,48.03583,-103.60309,printed
+30189,33-053-06549,Lewis Federal 5300 11-31 2B,Oasis Petroleum North America LLC,153N 100W,48.03602,-103.60307,printed
+30789,33-053-06755,Kline Federal 5300 31-18 15T,Oasis Petroleum North America LLC,153N 100W,48.07458,-103.60316,printed
+36047,33-053-08946,Lewis Federal 5300 11-31 4BR,Oasis Petroleum North America LLC,153N 100W,48.03565,-103.60311,printed
+90244,33-053-90244,Buck Shot SWD 5300 31-31,Oasis Petroleum North America LLC,153N 100W,48.02908,-103.59958,printed
+90329,33-053-90329,Carson SWD 5301 12-24,Oasis Petroleum North America LLC,153N 101W,48.06608,-103.61557,printed

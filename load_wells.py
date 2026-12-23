@@ -12,11 +12,12 @@ import sqlite3
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from locate import on_grid, walk
 from reader import read_well
 
 HERE = Path(__file__).resolve().parent
 WELL_COLUMNS = ("file_number", "api_number", "well_name", "operator",
-                "township", "latitude", "longitude")
+                "township", "latitude", "longitude", "position_from")
 TREATMENT_COLUMNS = ("file_number", "date", "formation", "fluid_barrels",
                      "sand_pounds")
 SCHEMA = """
@@ -29,7 +30,8 @@ CREATE TABLE wells (
     operator TEXT,
     township TEXT,
     latitude REAL,
-    longitude REAL
+    longitude REAL,
+    position_from TEXT
 );
 CREATE TABLE treatments (
     file_number TEXT NOT NULL REFERENCES wells (file_number),
@@ -47,6 +49,20 @@ def read_file(path):
                      path.name[1:].removesuffix("_ocr.txt"))
 
 
+def add_positions(wells):
+    """Say where each position is from, working out the ones not printed."""
+    known = [(on_grid(well["township"], well["spot"]),
+              (well["latitude"], well["longitude"]))
+             for well in wells if well["latitude"] and well["spot"]]
+    for well in wells:
+        well["position_from"] = "printed" if well["latitude"] else None
+        if not well["latitude"] and well["spot"] and known:
+            place = on_grid(well["township"], well["spot"])
+            well["latitude"], well["longitude"], _ = walk(place, known)
+            well["position_from"] = "worked out"
+    return wells
+
+
 def read_folder(folder, jobs=None):
     """Return one row per scan in the folder, in file number order.
 
@@ -55,7 +71,7 @@ def read_folder(folder, jobs=None):
     """
     paths = sorted(Path(folder).glob("W*_ocr.txt"))
     with ProcessPoolExecutor(jobs) as pool:
-        return list(pool.map(read_file, paths))
+        return add_positions(list(pool.map(read_file, paths)))
 
 
 def treatment_rows(wells):
@@ -105,8 +121,12 @@ def main():
     save_csv(treatment_rows(wells), TREATMENT_COLUMNS,
              options.out / "treatments.csv")
     print(f"{len(wells)} files read")
-    for column in WELL_COLUMNS[1:-1] + ("treatments",):
+    for column in ("api_number", "well_name", "operator", "township",
+                   "treatments"):
         print(f"  {column}: {sum(bool(well[column]) for well in wells)}")
+    for source in ("printed", "worked out"):
+        print(f"  position {source}: "
+              f"{sum(well['position_from'] == source for well in wells)}")
 
 
 if __name__ == "__main__":

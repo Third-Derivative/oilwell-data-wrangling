@@ -11,6 +11,8 @@ import statistics
 from collections import Counter
 from datetime import date
 
+from locate import read_spot
+
 # The two counties these wells are in, McKenzie and Williams. A reading from
 # anywhere else is a misread.
 LATITUDE_RANGE = (47.4, 48.7)
@@ -26,6 +28,10 @@ SLACK = 0.0007
 ANGLE = r"[^\d.,]{1,4}(\d{1,2})[^\d.,]{1,3}(\d{1,2}[.,]\d+)"
 LATITUDE = re.compile(r"\b(4[78])" + ANGLE)
 LONGITUDE = re.compile(r"\b(10[234])" + ANGLE)
+# A drilling plan also prints the centre of the drill site, which is often the
+# well next door.
+SITE_CENTRE = re.compile(
+    r"Site (?:Cent\w+|Position).{0,160}?Lon\w+[^W\n]{0,40}", re.I | re.S)
 API_NUMBER = re.compile(r"\b33\s?[-. ]\s?(053|105)\s?[-. ]\s?(\d{5})\b")
 TOWNSHIP = re.compile(
     r"\b(1[2-6]\d)\s?N[^0-9A-Za-z]{0,4}R?\s?(\d{2,3})\s?W")
@@ -78,6 +84,7 @@ def read_position(text):
     are grouped to about 100 yards and the largest group wins. One lone value
     is not trusted.
     """
+    text = SITE_CENTRE.sub(" ", text)
     result = []
     for pattern, (low, high) in ((LATITUDE, LATITUDE_RANGE),
                                  (LONGITUDE, LONGITUDE_RANGE)):
@@ -256,6 +263,7 @@ def read_well(text, file_number):
         "township": township,
         "latitude": latitude,
         "longitude": longitude,
+        "spot": read_spot(text, township),
         "treatments": read_treatments(lines),
         "votes": {"api_number": api_share, "well_name": name_share,
                   "operator": operator_share, "township": township_share},

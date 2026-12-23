@@ -8,7 +8,8 @@ import pytest
 
 import load_wells
 from app import create_app
-from check_answers import on_named_square
+from check_answers import on_named_square, try_walking
+from locate import on_grid, read_spot, walk
 from reader import names_in, read_position, read_treatments, read_well
 
 HERE = Path(__file__).resolve().parent.parent
@@ -90,9 +91,51 @@ def test_every_file_is_read(wells):
     assert sum(bool(well["treatments"]) for well in wells) == 47
 
 
-def test_every_position_fits_its_name(wells):
-    fits = Counter(on_named_square(well) for well in wells)
-    assert fits == {True: 73, None: 3}
+def test_every_printed_position_fits_its_name(wells):
+    fits = Counter(on_named_square(well) for well in wells
+                   if well["position_from"] == "printed")
+    assert fits == {True: 73}
+
+
+def test_three_positions_are_worked_out(wells):
+    found = {well["file_number"]: (well["latitude"], well["longitude"])
+             for well in wells if well["position_from"] == "worked out"}
+    assert found == {"11745": (48.09782, -103.64527),
+                     "11920": (48.09493, -103.65674),
+                     "15358": (48.10504, -103.6703)}
+
+
+def test_working_out_known_positions_blind(wells):
+    feet = [off for off, _ in try_walking(wells)]
+    assert len(feet) == 48
+    assert feet[-1] <= 100
+
+
+def test_site_centre_is_not_the_well():
+    plan = ("Site Centre Latitude: 48° 4' 57.960 N\n"
+            "Longitude: 103° 36' 43.250 W\n")
+    well = "48° 4' 58.050 N  103° 36' 50.360 W\n"
+    assert read_position(plan * 5 + well * 2) == (48.08279, -103.61399)
+
+
+def test_distances_from_the_section_lines():
+    form = "660 F N L 2305 F E L NWNE 10 153 N 101 W\n"
+    far_end = "841' FNL & 1926' FEL\n"
+    assert read_spot(form * 3 + far_end, "153N 101W") == (10, 660, 2975)
+    # One sighting could be a misread digit, so it isn't used.
+    assert read_spot(form, "153N 101W") is None
+    # The top row of sections is short: both ends give the same spot.
+    top = "2094 F N L 332 F E L SENE 4 153 N 101 W\n" * 3
+    bottom = "3028 F S L 332 F E L SENE 4 153 N 101 W\n" * 3
+    assert read_spot(top, "153N 101W") == read_spot(bottom, "153N 101W")
+
+
+def test_walk_a_mile_south_and_east():
+    here = on_grid("153N 101W", (6, 0, 0))
+    there = on_grid("153N 101W", (8, 0, 0))
+    assert there == (5280, 5280)
+    assert walk(there, [(here, (48.1, -103.7))]) == (
+        48.08553, -103.67835, 7467)
 
 
 def test_saved_tables_are_current(wells, tmp_path):
