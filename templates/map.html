@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oil wells near Williston</title>
+<style>
+  body { margin: 0; font: 16px/1.45 system-ui, sans-serif; color: #15120c;
+         background: #ffd23f; }
+  main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 1fr);
+         gap: 24px; padding: 24px; }
+  h1 { margin: 0 0 4px; font-size: 1.75rem; line-height: 1.15; }
+  svg { width: 100%; height: auto; display: block; }
+  .section { stroke: #15120c; stroke-width: 1; opacity: .25; }
+  .township { stroke: #15120c; stroke-width: 2.5; }
+  text { font: 14px system-ui, sans-serif; }
+  .well { fill: #d9331f; stroke: #15120c; cursor: pointer; }
+  .well.off { opacity: .12; }
+  .well.on { fill: #15120c; }
+  input { font: inherit; width: 100%; box-sizing: border-box; padding: 8px;
+          border: 2px solid #15120c; background: #fff; }
+  ul { list-style: none; margin: 12px 0; padding: 0; max-height: 60vh;
+       overflow: auto; }
+  li button { font: inherit; width: 100%; text-align: left; padding: 6px 4px;
+              border: 0; border-bottom: 1px solid #15120c40; background: none;
+              cursor: pointer; }
+  li button[aria-pressed=true] { background: #15120c; color: #ffd23f; }
+  dl { margin: 0; } dt { font-weight: 700; } dd { margin: 0 0 8px; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>{{ wells|length }} well files, read from scans</h1>
+    <p id="count"></p>
+    <svg id="map" viewBox="0 0 1000 690" role="img"
+         aria-label="Map of the wells on the section grid"></svg>
+  </div>
+  <div>
+    <label for="q">Name, company, API or file number</label>
+    <input id="q" type="search" autocomplete="off">
+    <ul id="list"></ul>
+    <dl id="detail" aria-live="polite"></dl>
+  </div>
+</main>
+<script id="wells" type="application/json">{{ wells|tojson }}</script>
+<script>
+"use strict";
+const wells = JSON.parse(document.getElementById("wells").textContent);
+const map = document.getElementById("map");
+const list = document.getElementById("list");
+const detail = document.getElementById("detail");
+// Township 153N 101W and 100W, side by side. Each is a 6 by 6 grid of miles.
+const WEST = -103.7341, NORTH = 48.1108, WIDTH = 0.2606, HEIGHT = 0.0868;
+const SCALE_X = 1000 / WIDTH, SCALE_Y = 500 / HEIGHT, TOP = 60;
+const placed = wells.filter(well => well.latitude !== null);
+
+function draw(name, attributes, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) {
+    node.setAttribute(key, value);
+  }
+  if (text) node.textContent = text;
+  return map.appendChild(node);
+}
+
+for (let i = 0; i <= 12; i += 1) {
+  draw("line", { class: i % 6 ? "section" : "township", x1: i * 1000 / 12,
+    x2: i * 1000 / 12, y1: TOP, y2: TOP + 500 });
+}
+for (let i = 0; i <= 6; i += 1) {
+  draw("line", { class: i % 6 ? "section" : "township", x1: 0, x2: 1000,
+    y1: TOP + i * 500 / 6, y2: TOP + i * 500 / 6 });
+}
+draw("text", { x: 8, y: 45 }, "Township 153N 101W");
+draw("text", { x: 508, y: 45 }, "Township 153N 100W");
+draw("text", { x: 8, y: 590 }, "Each small square is one mile across.");
+
+const dots = new Map(placed.map(well => {
+  const dot = draw("circle", { class: "well", r: 7,
+    cx: (well.longitude - WEST) * SCALE_X,
+    cy: TOP + (NORTH - well.latitude) * SCALE_Y });
+  dot.addEventListener("click", () => select(well.file_number));
+  return [well.file_number, dot];
+}));
+
+function line(term, value) {
+  const dt = document.createElement("dt");
+  const dd = document.createElement("dd");
+  dt.textContent = term;
+  dd.textContent = value ?? "Not found in the file";
+  detail.append(dt, dd);
+}
+
+function select(number) {
+  const well = wells.find(item => item.file_number === number);
+  dots.forEach((dot, key) => dot.classList.toggle("on", key === number));
+  if (dots.has(number)) map.append(dots.get(number));
+  list.querySelectorAll("button").forEach(button =>
+    button.setAttribute("aria-pressed", button.dataset.file === number));
+  detail.replaceChildren();
+  line("Well", well.well_name);
+  line("Company", well.operator);
+  line("API number", well.api_number);
+  line("Township", well.township);
+  line("Position", well.latitude && `${well.latitude}, ${well.longitude}`);
+  for (const job of well.treatments) {
+    line(`Fractured ${job.date ?? "(date not readable)"}`,
+      `${job.fluid_barrels.toLocaleString("en-US")} barrels of fluid, ` +
+      `${job.sand_pounds.toLocaleString("en-US")} pounds of sand` +
+      (job.formation ? `, ${job.formation}` : ""));
+  }
+}
+
+function show(rows) {
+  const numbers = new Set(rows.map(well => well.file_number));
+  dots.forEach((dot, key) => dot.classList.toggle("off", !numbers.has(key)));
+  list.replaceChildren(...rows.map(well => {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.file = well.file_number;
+    button.textContent = well.well_name ?? `File ${well.file_number}`;
+    button.addEventListener("click", () => select(well.file_number));
+    item.append(button);
+    return item;
+  }));
+  const onMap = rows.filter(well => well.latitude !== null).length;
+  document.getElementById("count").textContent =
+    `${rows.length} listed, ${onMap} on the map.`;
+}
+
+let latest = 0;
+document.getElementById("q").addEventListener("input", async event => {
+  const turn = latest += 1;
+  const words = event.target.value.trim();
+  if (!words) return show(wells);
+  const answer = await fetch(`/api/search?q=${encodeURIComponent(words)}`);
+  const rows = await answer.json();
+  if (turn === latest) show(rows);
+});
+show(wells);
+</script>
+</body>
+</html>
